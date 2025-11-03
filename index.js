@@ -31,6 +31,14 @@ app.use(methodOverride('_method'));
 app.engine("ejs",engine);
 app.use(express.static(path.join(__dirname,"/public")))
 
+const store = MongoStore.create({
+    mongoUrl: dbUrl,
+    crypto: {
+        secret: process.env.SECRET
+    },
+    touchAfter: 24 * 60 * 60
+
+})
 const sessionOptions ={
     store: store,
     secret: process.env.SECRET ,
@@ -41,14 +49,7 @@ const sessionOptions ={
 
     }
 }
-const store = MongoStore.create({
-    mongoUrl: dbUrl,
-    crypto: {
-        secret: process.env.SECRET
-    },
-    touchAfter: 24 * 60 * 60
 
-})
 store.on("error", ()=>{
     console.log("ERROR in MONGOSTORE",err);
 });
