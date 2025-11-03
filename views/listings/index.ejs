@@ -1,0 +1,79 @@
+<% layout("layouts/boilerplate") %>
+<style>
+  #filter{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .filter{
+    text-align: center;
+    margin-right: 1rem;
+    margin-top: 2rem;
+    cursor: pointer;
+    opacity: .6;
+  }
+  .filter:hover{
+    opacity: 1;
+  }
+  
+</style>
+<body>
+  <%= success  %>
+  <%= error %>
+    <div id="filter">
+      <div class="filter ms-3   row-cols-lg-9 row-cols-md-5 row-cols-2">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>trending</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>iconic cities</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>pools</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-spa"></i></div>
+        <p>massage</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-utensils"></i></div>
+        <p>foods</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>camping</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>farms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-dumbbell"></i></div>
+        <p>gym</p>
+      </div>
+     
+    </div>
+    
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 mt-3">
+        <% for(let list of newlist){ %>
+        <div class="card col listing-card">
+          <a class="listing-link" href="/listings/<%= list._id %>">
+            <img src="<%= list.image.url %>" class="card-img-top" alt="listings-img" style="height: 20rem;">
+            <div class="card-img-overlay"></div>
+            <div class="card-body">
+              <p class="card-text">
+                 <b><%= list.title %></b><br>
+                 <b>&#8377;<%= list.price.toLocaleString("en-IN") %></b>
+              </p>
+            </div>
+          </a>
+        </div>
+        <% } %>
+    </div>
+</body>

@@ -1,0 +1,47 @@
+<% layout("layouts/boilerplate") %>
+<div class="row">
+        <div class="col-8 offset-2">
+    <h1> Edit <%= lists.title %></h1>
+
+    <form method="post" action="/listings/<%= lists._id %>?_method=PUT"
+        class="needs-validation"
+        novalidate
+        enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" name="listing[title]" id="title" class="form-control" value="<%=lists.title%>" required>
+    </div>
+    
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" id="description" class="form-control" rows="5" required><%=lists.description %></textarea>
+    </div>
+    <div>
+        <p>Current Image:</p>
+        <img src="<%= lists.image.url %>" alt="Current Image" style="max-width: 300px; height: auto;">
+    </div>
+    
+    <div class="mb-3">
+        <label for="img" class="form-label">Upload New Image</label>
+        <input type="file" name="listing[image][url]" id="img" class="form-control" >
+    </div>
+    
+    <div class="row">
+        <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" name="listing[price]" id="price" class="form-control" value="<%= lists.price %>" required>
+        </div>
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="listing[country]" id="country" class="form-control" value="<%= lists.country %>" required>
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input type="text" name="listing[location]" id="location" class="form-control" value="<%= lists.location %>" required>
+    </div>
+    
+    <button type="submit" class="btn btn-dark add-btn">Edit</button>
+  </form>
+

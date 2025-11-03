@@ -1,0 +1,107 @@
+body{
+     display: flex ;
+     flex-direction: column;
+     min-height: 100vh ;
+}
+
+.container{
+    flex: 1 ;
+}
+
+.navbar{
+    height: 5 rem;
+}
+.fa-mountain-sun{
+    color: #f11616;
+    font-size: 2rem;
+}
+.nav-link{
+    color: black !important;
+
+    
+}
+  
+.f-info{
+    display: flex;
+    text-align: center;
+    height: 8rem;
+    background-color: rgb(236, 230, 230);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+}
+ 
+.f-info-links a{
+                
+    text-decoration: none;
+    color: #222222;
+}
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+.f-info-links {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+    .f-social{
+        width: 100%;
+         display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+.f-brand{
+     width: 100%;
+         display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.f-social i {
+    
+    font-size: 1.7rem;
+    margin-right: 1rem;
+    cursor: pointer;
+}
+
+
+/* card */
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover;
+}
+.card-img-overlay{
+    opacity: 0;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+.listing-link{
+    text-decoration: none;
+    color: inherit;
+}
+
+.add-btn{
+    border: none !important;
+    background-color: #f11616 !important;
+}
+
+/* show  */
+.show-img{
+    height: 30vh;
+
+}
+
+.btns{
+    display: flex;
+}
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}

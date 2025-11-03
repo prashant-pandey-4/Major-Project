@@ -1,0 +1,35 @@
+<script>
+
+</script>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-sharp fa-solid fa-mountain-sun" ></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      
+      </div>
+      
+      <div class="navbar-nav ms-auto">
+        
+      <form class="d-flex navbar-nav ms-auto" role="search">
+        <input class="form-control " type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+     
+        <a class="nav-link" href="/listings/new">Become A Host</a>
+        <% if(!currentUser){ %>
+        <a class="nav-link active" href="/signup"><b>Sign-Up</b></a>
+        <a class="nav-link " href="/login"><b>Login</b></a>
+        <% } %>
+        <% if(currentUser){ %>
+        <a class="nav-link" href="/logout">Logout</a>
+         <% } %>
+      </div>
+    </div>
+  
+</nav>
