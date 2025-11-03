@@ -1,5 +1,4 @@
 if(process.env.NODE_ENV != "production"){
-
     require('dotenv').config()
 }
 const express = require("express")
@@ -15,7 +14,6 @@ const flash = require('connect-flash');
 const passport = require('passport');
 const localStrategy = require('passport-local');    
 const User = require('./models/user.js');
-
 
 const reviews = require('./routes/reviews.js');
 const listings = require('./routes/listing.js');
@@ -37,8 +35,8 @@ const store = MongoStore.create({
         secret: process.env.SECRET
     },
     touchAfter: 24 * 60 * 60
-
 })
+
 const sessionOptions ={
     store: store,
     secret: process.env.SECRET ,
@@ -46,7 +44,6 @@ const sessionOptions ={
     saveUninitialized: true,
     cookie:{
         maxAge : 1000 * 60 * 60 * 24 * 7 
-
     }
 }
 
@@ -78,26 +75,25 @@ app.use((req,res,next) =>{
        next();
 });
 
+// 👇 YAHAN ADD KARO - Routes se pehle
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
-
+// Routes
 app.use('/listings', listings);
 app.use('/listings/:id/reviews',reviews);
 app.use('/', user);
 
-
-
-app.use( (req,res)=>{
+// 👇 Ab error handlers
+app.use((req,res)=>{
     res.status(404).render('error.ejs', { message: "Page Not Found" });
-    
-})
-
+});
 
 app.use((err,req,res,next) =>{
     let {statusCode = 500 ,message= "something went wrong"} = err;
-    // res.status(statusCode).send(message);
     res.status(statusCode).render('error.ejs',{message});
 });
-
 
 app.listen(port, () =>{
     console.log(`server is running on port ${port}`);
